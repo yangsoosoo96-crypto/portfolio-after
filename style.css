@@ -1,0 +1,1901 @@
+/* =========================================================
+   SOOSOO Portfolio — After
+   색·간격·글자 값은 tokens.css 변수만 사용합니다.
+   ========================================================= */
+
+/* ---------- 기본 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-body);
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-s);
+  top: -100px;
+  z-index: 300;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-s);
+}
+
+.skip-link:focus {
+  top: var(--space-s);
+}
+
+.container {
+  width: min(100% - 2 * var(--space-m), var(--content-width));
+  margin-inline: auto;
+}
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding: 0 var(--space-m);
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-size: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn--secondary {
+  background-color: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.45);
+  color: var(--color-text);
+}
+
+.btn--secondary:hover {
+  border-color: var(--color-text);
+  background-color: rgb(255 255 255 / 0.12);
+}
+
+.btn--ghost {
+  min-height: 44px;
+  padding: 0 var(--space-s);
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-accent);
+}
+
+/* ---------- 헤더 ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgb(31 24 28 / 0.78);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  min-height: 72px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--color-accent);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-s);
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--color-text);
+}
+
+.nav a[aria-current="page"] {
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+/* ---------- 섹션 공통 ---------- */
+.section {
+  padding-block: var(--space-xl);
+}
+
+/* works: 폴더가 화면 안쪽으로 더 올라오도록 상단 여백을 줄임 */
+.section--archive {
+  padding-top: var(--space-l);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-s);
+  color: var(--color-accent);
+  font-size: var(--font-small);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: var(--font-title);
+}
+
+.section-lead {
+  margin-top: var(--space-s);
+  max-width: 560px;
+  font-size: var(--font-lead);
+}
+
+/* =========================================================
+   인트로 스테이지 (index)
+   desk → hello → walk → (폴더 진열장 공개)
+   ========================================================= */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background-color: var(--color-bg-deep);
+  transition:
+    opacity var(--duration-base) ease,
+    visibility 0s linear var(--duration-base);
+}
+
+.stage[data-state="done"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-scene) ease;
+}
+
+.scene__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: var(--focus, 50% 50%);
+  transition: transform 2.4s var(--ease-out);
+}
+
+/* 1. 책상에서 작업하는 수수 → 얼굴 쪽으로 클로즈업 */
+.scene--desk {
+  --focus: 28% 38%;
+}
+
+.stage[data-state="desk"] .scene--desk {
+  opacity: 1;
+}
+
+.stage[data-state="desk"].is-zooming .scene--desk .scene__img {
+  transform: scale(1.55);
+}
+
+/* 2. 손 인사 + 문구 + 버튼: 이미지가 화면 전체를 채우고 천천히 안으로 다가감 */
+.scene--hello .scene__img {
+  position: absolute;
+  inset: 0;
+  /* 위쪽 여백을 늘린 이미지: 아래(책상) 기준으로 두고 머리 위 공간을 확보 */
+  object-position: 25% 72%;
+  /* 얼굴 쪽을 기준으로 확대해서 머리가 위로 밀려 올라가지 않게 함 */
+  transform-origin: 30% 28%;
+  transform: scale(1);
+  transition: transform 1.2s var(--ease-out);
+}
+
+.stage[data-state="hello"] .scene--hello {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stage[data-state="hello"] .scene--hello .scene__img {
+  animation: push-in 14s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+}
+
+@keyframes push-in {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* 글자 가독성: 오른쪽 절반에만 반투명 그라디언트 */
+.scene--hello::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 35%,
+    rgb(24 17 22 / 0.45) 55%,
+    rgb(24 17 22 / 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+.hello-copy {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: max(var(--space-l), calc((100% - var(--content-width)) / 2));
+  width: min(520px, 44%);
+  transform: translateY(-50%);
+}
+
+.hello-copy > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--duration-base) ease,
+    transform var(--duration-base) var(--ease-out);
+}
+
+.stage[data-state="hello"] .hello-copy > * {
+  opacity: 1;
+  transform: none;
+}
+
+.stage[data-state="hello"] .hello-copy > :nth-child(2) { transition-delay: 0.45s; }
+.stage[data-state="hello"] .hello-copy > :nth-child(3) { transition-delay: 0.6s; }
+.stage[data-state="hello"] .hello-copy > :nth-child(4) { transition-delay: 0.85s; }
+.stage[data-state="hello"] .hello-copy > :nth-child(1) { transition-delay: 0.3s; }
+
+.hello-title {
+  font-size: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hello-role {
+  margin-top: var(--space-xs);
+  color: var(--color-text);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 500;
+}
+
+.hello-desc {
+  margin-top: var(--space-m);
+  max-width: 440px;
+}
+
+.hello-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--space-l);
+}
+
+/* 3. 일어나서 폴더 쪽으로 → 폴더로 빨려 들어감 */
+.scene--walk {
+  --focus: 70% 62%;
+}
+
+.stage[data-state="walk"] .scene--walk {
+  opacity: 1;
+}
+
+/* 영상이 없을 때: 인물 쪽에서 출발 → 폴더 쪽으로 카메라가 따라감 → 폴더 안으로 줌 */
+.stage[data-state="walk"] .scene--walk .scene__img {
+  transition: none;
+  animation: walk-camera 2.6s cubic-bezier(0.55, 0, 0.3, 1) forwards;
+}
+
+@keyframes walk-camera {
+  0% {
+    transform: scale(1.18) translate(6%, 1%);
+  }
+  50% {
+    transform: scale(1.22) translate(-4%, 0);
+  }
+  100% {
+    transform: scale(2.2) translate(-6%, -2%);
+  }
+}
+
+/* 영상이 있을 때: 영상이 이미지 위를 덮고, 끝나면 폴더로 넘어감 */
+.scene__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.scene--walk.has-video .scene__video {
+  opacity: 1;
+}
+
+.scene--walk.has-video .scene__img {
+  animation: none;
+}
+
+/* 영상이 끝나면 손을 뻗은 폴더 쪽으로 빨려 들어감 */
+.scene--walk .scene__video {
+  transform-origin: 72% 62%;
+  transition: opacity 0.3s ease, transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.scene--walk.is-ending .scene__video {
+  transform: scale(2.2);
+}
+
+.stage-skip {
+  position: absolute;
+  right: var(--space-m);
+  bottom: var(--space-m);
+  z-index: 5;
+  min-height: 44px;
+  padding: 0 var(--space-s);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(6px);
+  color: var(--color-text);
+  font-size: var(--font-small);
+  cursor: pointer;
+}
+
+.stage-skip:hover {
+  background: rgb(0 0 0 / 0.55);
+}
+
+/* =========================================================
+   폴더 진열장
+   ========================================================= */
+.shelf-section {
+  position: relative;
+  min-height: calc(100dvh - 72px);
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-xl);
+  isolation: isolate;
+  overflow: clip;
+}
+
+.shelf-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("../images/scenes/desk.webp") center / cover no-repeat;
+  filter: blur(18px) brightness(0.45) saturate(0.9);
+  transform: scale(1.1);
+}
+
+/* 책상 상판 */
+.shelf-section::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: -1;
+  height: 34%;
+  background:
+    linear-gradient(to bottom, rgb(255 210 180 / 0.18), transparent 6px),
+    linear-gradient(to bottom, #5a3f36, #2c1f1c);
+}
+
+.shelf-head {
+  margin-bottom: var(--space-l);
+}
+
+.folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-l) var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folder {
+  --folder-color: var(--folder-lavender);
+  opacity: 1;
+}
+
+.folder__button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.folder__button:disabled {
+  cursor: default;
+}
+
+/* 뒷판 + 탭 */
+.folder__back {
+  position: absolute;
+  inset: 8% 0 0 0;
+  border-radius: 6px var(--radius-m) var(--radius-s) var(--radius-s);
+  background-color: color-mix(in srgb, var(--folder-color) 82%, #000);
+}
+
+.folder__back::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -11%;
+  width: 38%;
+  height: 14%;
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  background-color: inherit;
+  clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%);
+}
+
+/* 안에 든 썸네일 */
+.folder__peek {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 12%;
+  width: 86%;
+  height: 62%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--radius-s);
+  box-shadow: 0 -2px 12px rgb(0 0 0 / 0.18);
+  transform: translateY(12%);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.folder__paper {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 14%;
+  height: 50%;
+  border-radius: 4px;
+  background:
+    linear-gradient(#fff 0 0) top 4px left / 100% 1px no-repeat,
+    #fbf8f6;
+  box-shadow: 6px -6px 0 #f1ece8, 12px -12px 0 #e6e0dc;
+  transform: translateY(14%);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* 앞판 */
+.folder__front {
+  position: absolute;
+  inset: 34% 0 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 9% 9%;
+  border-radius: var(--radius-s) var(--radius-s) var(--radius-m) var(--radius-m);
+  background-color: var(--folder-color);
+  background-image:
+    radial-gradient(140% 120% at 120% 120%, transparent 59.5%, rgb(255 255 255 / 0.55) 60%, transparent 60.6%),
+    radial-gradient(120% 110% at -10% 130%, transparent 59.5%, rgb(255 255 255 / 0.45) 60%, transparent 60.6%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 40%);
+  color: var(--folder-ink);
+  box-shadow: 0 -1px 0 rgb(255 255 255 / 0.5) inset, 0 14px 26px rgb(0 0 0 / 0.3);
+}
+
+.folder__front::after {
+  content: "✦";
+  position: absolute;
+  right: 7%;
+  bottom: 8%;
+  font-size: 1.1rem;
+  opacity: 0.45;
+}
+
+.folder__name {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.folder__meta {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.folder__summary {
+  margin-top: var(--space-s);
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  line-height: 1.6;
+}
+
+/* 호버·포커스: 폴더가 떠오르고 안쪽 자료가 살짝 보임 */
+.folder__button:not(:disabled):hover,
+.folder__button:not(:disabled):focus-visible {
+  transform: translateY(-14px);
+}
+
+.folder__button:not(:disabled):hover .folder__peek,
+.folder__button:not(:disabled):focus-visible .folder__peek {
+  transform: translateY(-30%);
+}
+
+.folder__button:not(:disabled):hover .folder__front,
+.folder__button:not(:disabled):focus-visible .folder__front {
+  box-shadow: 0 -1px 0 rgb(255 255 255 / 0.5) inset, 0 30px 40px rgb(0 0 0 / 0.38);
+}
+
+/* 진열장 등장 (스태거) */
+.is-staged .folder {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.is-staged.is-in .folder {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-base) ease,
+    transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+/* ---------- 아카이브: 비스듬히 꽂힌 폴더 (works) ---------- */
+.archive {
+  margin: 0;
+  padding: var(--space-l) 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-l) var(--space-s);
+}
+
+/* 그림자 폴더(제목 없음)는 데스크톱 진열장에서만 */
+.folder--ghost {
+  display: none;
+}
+
+/* 데스크톱: 폴더를 앞뒤로 바짝 겹쳐 '세워 둔' 진열장을 위에서 살짝 내려다본 시점.
+   맨 앞(아래)이 최신 프로젝트, 뒤로 갈수록 위로 올라가며 작아집니다.
+   겹쳐서 가려지는 뒤 폴더의 이름은 탭 위에 작게 표시합니다. */
+@media (min-width: 900px) {
+  .archive {
+    --w: clamp(480px, 52vw, 680px);
+    --h: calc(var(--w) * 0.8);
+    --rise: calc(var(--h) * 0.16);
+    --ghost-rise: calc(var(--rise) * 0.55);
+    --real-steps: calc(var(--real, 4) - 1);
+    position: relative;
+    display: block;
+    height: calc(var(--h) * 0.64 + var(--real-steps) * var(--rise) + (var(--n, 4) - var(--real, 4)) * var(--ghost-rise) + 40px);
+    padding: 0;
+    margin-top: var(--space-m);
+  }
+
+  .archive .folder {
+    position: absolute;
+    left: 50%;
+    /* 실제 프로젝트는 넓은 간격, 그림자 폴더는 좁은 간격으로 쌓임 */
+    bottom: calc(
+      min(var(--i), var(--real-steps)) * var(--rise) +
+      max(0, var(--i) - var(--real-steps)) * var(--ghost-rise)
+    );
+    z-index: calc(100 - var(--i));
+    width: var(--w);
+    margin-left: calc(var(--w) / -2);
+    perspective: 1400px;
+    perspective-origin: 50% -60%;
+  }
+
+  /* 바닥 그림자: 폴더가 책상 위에 서 있는 느낌 */
+  .archive .folder::before {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -14px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent);
+    transform: scale(max(0.7, calc(1 - var(--i) * 0.05)));
+    pointer-events: none;
+  }
+
+  .archive .folder__button {
+    --scale: max(0.68, calc(1 - var(--i) * 0.045));
+    /* 위가 살짝 앞으로: 세워 둔 폴더를 위에서 내려다보는 시점 */
+    transform: rotateX(-7deg) scale(var(--scale));
+    transform-origin: center bottom;
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  .archive .folder--ghost {
+    display: block;
+  }
+
+  /* 뒤로 갈수록 채도·명도가 빠지며 그림자처럼 사라짐 */
+  .archive .folder--ghost .folder__button {
+    cursor: default;
+    filter: saturate(calc(0.75 - var(--g) * 0.16)) brightness(calc(0.82 - var(--g) * 0.09));
+    opacity: calc(0.85 - var(--g) * 0.17);
+  }
+
+  .archive .folder--ghost .folder__front {
+    box-shadow: 0 -1px 0 rgb(255 255 255 / 0.25) inset;
+  }
+
+  /* 탭 위 이름표 (맨 앞 폴더는 앞판에 이름이 보이므로 생략) */
+  .archive .folder__button[data-name]::after {
+    content: attr(data-name);
+    position: absolute;
+    left: 2.5%;
+    top: 0;
+    width: 34%;
+    height: 9%;
+    display: flex;
+    align-items: center;
+    padding-left: 4%;
+    color: var(--folder-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .archive .folder:first-child .folder__button::after {
+    content: none;
+  }
+
+  /* 호버: 해당 폴더만 스택에서 살짝 뽑혀 올라오고 안쪽 자료가 보임 */
+  .archive button.folder__button:not(:disabled):hover,
+  .archive button.folder__button:not(:disabled):focus-visible {
+    transform: rotateX(-3deg) translateY(calc(var(--rise) * -0.9)) scale(var(--scale));
+  }
+
+  .archive .folder__summary {
+    display: none;
+  }
+}
+
+/* =========================================================
+   다이얼로그 공통 (프로젝트 뷰어, 명함)
+   ========================================================= */
+dialog {
+  padding: 0;
+  border: 0;
+  color: var(--color-text);
+}
+
+dialog::backdrop {
+  background: rgb(15 10 14 / 0.6);
+  backdrop-filter: blur(6px);
+}
+
+/* 프로젝트 뷰어 */
+.viewer {
+  width: min(100% - 2 * var(--space-s), 1440px);
+  max-height: calc(100dvh - 2 * var(--space-s));
+  border-radius: var(--radius-m);
+  background: #f4f1f3;
+  color: var(--folder-ink);
+  box-shadow: var(--shadow-float);
+}
+
+.viewer[open] {
+  animation: viewer-in 0.45s var(--ease-out);
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+}
+
+.viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding: 10px 10px 10px var(--space-m);
+  background: #2f3140;
+  color: #fff;
+}
+
+.viewer__title {
+  font-size: var(--font-lead);
+  letter-spacing: 0.04em;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.icon-btn:hover {
+  background: rgb(127 127 127 / 0.18);
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.viewer__stage {
+  margin: var(--space-s);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  background: #1b1b22;
+}
+
+.viewer__img {
+  width: 100%;
+  max-height: calc(100dvh - 190px);
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.viewer__controls {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px 44px;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0 var(--space-s) var(--space-s);
+}
+
+.viewer__caption {
+  color: var(--folder-ink);
+  text-align: center;
+  font-weight: 600;
+}
+
+.viewer__desc {
+  padding: 0 var(--space-m) var(--space-m);
+  color: #5a5260;
+  font-size: var(--font-small);
+}
+
+/* =========================================================
+   명함: 지갑이 열리고 명함이 빠져나와 앞으로 커짐
+   0.0s 지갑 등장 → 0.45s 덮개 열림 → 0.8s 명함 올라옴 → 1.25s 앞으로 확대
+   ========================================================= */
+.card-dialog {
+  max-width: 100vw;
+  background: transparent;
+  overflow: visible;
+}
+
+.card-scene {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-m);
+}
+
+.card-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(92vw, 620px);
+  perspective: 1400px;
+}
+
+.card-dialog__close {
+  position: absolute;
+  right: 0;
+  top: -56px;
+  z-index: 5;
+  color: var(--color-text);
+  background: rgb(0 0 0 / 0.35);
+  border-radius: 999px;
+}
+
+/* 지갑 (CSS로 그림): 뒷판 → 명함 → 앞주머니·덮개 순서로 겹침 */
+.wallet {
+  --wallet: #b49ad6;
+  position: absolute;
+  left: 27%;
+  top: 68%;
+  width: 46%;
+  aspect-ratio: 1.75 / 1;
+  pointer-events: none;
+}
+
+.wallet--back {
+  z-index: 1;
+}
+
+.wallet--front {
+  z-index: 3;
+}
+
+.wallet--back,
+.wallet--back::after,
+.wallet--front::before,
+.wallet__flap {
+  border-radius: 14px;
+  background-color: var(--wallet);
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.5px),
+    linear-gradient(170deg, rgb(255 255 255 / 0.18), rgb(0 0 0 / 0.12));
+  background-size: 5px 5px, 100% 100%;
+}
+
+.wallet--back {
+  filter: brightness(0.82);
+}
+
+/* 앞주머니 */
+.wallet--front::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  border: 1.5px dashed rgb(255 255 255 / 0.35);
+  border-top: 0;
+  box-shadow: 0 -3px 8px rgb(0 0 0 / 0.18), 0 24px 40px rgb(0 0 0 / 0.35);
+}
+
+/* 똑딱이 단추 */
+.wallet--front::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff1c9, #c99a4b 60%, #8a6526);
+  transform: translateX(-50%);
+}
+
+/* 열린 덮개: 명함 뒤에 보이도록 뒷판에 붙어 있음 */
+.wallet--back::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 62%;
+  opacity: 0;
+  transform-origin: top center;
+}
+
+/* 덮개: 위로 젖혀지며 열림 */
+.wallet__flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 62%;
+  transform-origin: top center;
+}
+
+/* 명함 본체 */
+.bizcard {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 1.75 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  gap: 6%;
+  padding: 6.5% 5.5% 6.5% 8%;
+  border-radius: 6px;
+  background:
+    linear-gradient(145deg, #fbf8fa 0%, #efe9ef 100%);
+  color: var(--folder-ink);
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.4);
+  transform-origin: 50% 100%;
+}
+
+.bizcard__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bizcard__en {
+  color: #211c24;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 4.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.bizcard__rule {
+  width: 55%;
+  height: 1.5px;
+  margin: 9% 0 7%;
+  background: linear-gradient(90deg, #c49a55, #e7c98f);
+}
+
+.bizcard__name {
+  font-size: clamp(1.125rem, 4.2vw, 1.875rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.bizcard__role {
+  margin-top: 2px;
+  color: #3b3340;
+  font-size: clamp(0.8125rem, 2.6vw, 1.125rem);
+}
+
+.bizcard__list {
+  display: grid;
+  gap: 4px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(0.75rem, 2.3vw, 0.9375rem);
+}
+
+.bizcard__list a {
+  color: var(--folder-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.bizcard__list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bizcard__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: #6c6372;
+}
+
+.bizcard__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 2px;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.copy-status {
+  min-height: 1.7em;
+  margin-top: calc(-1 * var(--space-s));
+  text-align: center;
+  font-size: var(--font-small);
+}
+
+/* ---------- 모션 (다이얼로그가 열릴 때마다, contact 페이지는 진입 시 재생) ---------- */
+.card-dialog[open] .wallet,
+.contact-stage .wallet {
+  animation: wallet-life 1.9s var(--ease-out) both;
+}
+
+.card-dialog[open] .wallet__flap,
+.contact-stage .wallet__flap {
+  animation: flap-lift 0.45s 0.45s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+.card-dialog[open] .wallet--back::after,
+.contact-stage .wallet--back::after {
+  animation: flap-open 0.45s 0.45s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+.card-dialog[open] .bizcard,
+.contact-stage .bizcard {
+  animation: card-pull 1.75s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+.card-dialog[open] .card-actions,
+.card-dialog[open] .copy-status,
+.contact-stage .card-actions {
+  animation: fade-up 0.4s 1.6s ease both;
+}
+
+@keyframes wallet-life {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  20%,
+  62% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+}
+
+/* 앞쪽 덮개: 세워질 때까지 */
+@keyframes flap-lift {
+  50% {
+    opacity: 1;
+    transform: rotateX(90deg);
+  }
+  51%,
+  100% {
+    opacity: 0;
+    transform: rotateX(90deg);
+  }
+}
+
+/* 뒤쪽 덮개: 세워진 뒤부터 뒤로 젖혀짐 */
+@keyframes flap-open {
+  0%,
+  49% {
+    opacity: 0;
+    transform: rotateX(90deg);
+  }
+  50% {
+    opacity: 1;
+    transform: rotateX(90deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(178deg);
+    filter: brightness(0.75);
+  }
+}
+
+@keyframes card-pull {
+  /* 지갑 안에 들어 있는 상태 */
+  0%,
+  40% {
+    z-index: 2;
+    transform: translateY(14%) scale(0.42);
+    box-shadow: none;
+  }
+  /* 위로 쏙 빠져나옴 */
+  66% {
+    z-index: 2;
+    transform: translateY(-12%) scale(0.42) rotate(-3deg);
+  }
+  67% {
+    z-index: 6;
+  }
+  /* 앞으로 커지며 살짝 튀어 오름 */
+  88% {
+    z-index: 6;
+    transform: translateY(-3%) scale(1.03) rotate(0.6deg);
+  }
+  100% {
+    z-index: 6;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Connect 플로팅 버튼 */
+.connect-fab {
+  position: fixed;
+  right: var(--space-m);
+  bottom: var(--space-m);
+  z-index: 40;
+  box-shadow: var(--shadow-float);
+}
+
+/* =========================================================
+   About: 과거에서 현재로 빨려 들어가는 여정
+   ========================================================= */
+.about-hero {
+  padding-block: var(--space-xl) var(--space-l);
+}
+
+/* 기본: 세로 목록 (JS가 없거나 움직임 줄이기일 때) */
+.journey__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey__item {
+  display: grid;
+  place-items: center;
+  padding: var(--space-l) var(--space-m);
+}
+
+.journey__progress,
+.journey__hint {
+  display: none;
+}
+
+/* JS 활성: 스크롤하면 한 장면씩 안으로 빨려 들어감 */
+.journey.is-animated {
+  position: relative;
+  height: calc(var(--steps, 6) * 160dvh);
+}
+
+.journey.is-animated .journey__sticky {
+  position: sticky;
+  top: 72px;
+  height: calc(100dvh - 72px);
+  overflow: hidden;
+}
+
+.journey.is-animated .journey__item {
+  position: absolute;
+  inset: 0;
+  transform-origin: 30% 50%;
+  padding: var(--space-m);
+  will-change: transform, opacity;
+}
+
+.journey.is-animated .journey__progress {
+  display: flex;
+}
+
+.journey.is-animated .journey__hint {
+  display: block;
+}
+
+.portal {
+  width: min(100%, 980px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.portal__media {
+  position: relative;
+}
+
+/* 같은 시기의 두 번째 장면: 사진을 겹쳐 놓은 느낌 */
+.portal__inset {
+  position: absolute;
+  right: -6%;
+  bottom: -8%;
+  width: 42%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 6px solid var(--cream-50);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-float);
+  transform: rotate(4deg);
+}
+
+.portal__art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 200px 200px var(--radius-l) var(--radius-l);
+  overflow: hidden;
+  background: var(--art, linear-gradient(160deg, #6a5562, #2c2228));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), var(--shadow-float);
+}
+
+.portal__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portal__num {
+  position: absolute;
+  left: 7%;
+  bottom: 5%;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: rgb(255 255 255 / 0.85);
+  text-shadow: 0 4px 24px rgb(0 0 0 / 0.45);
+}
+
+.portal__period {
+  color: var(--color-accent);
+  font-size: var(--font-small);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.portal__title {
+  margin-top: var(--space-xs);
+  font-size: var(--font-title);
+}
+
+.portal__desc {
+  margin-top: var(--space-s);
+  font-size: var(--font-lead);
+}
+
+.portal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portal__tags li {
+  padding: 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.journey__progress {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-s);
+  gap: 2px;
+  transform: translateX(-50%);
+}
+
+/* 진행바: 누르면 해당 장면으로 이동. 터치 영역은 44px 확보 */
+.journey__progress button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.journey__progress button span {
+  display: block;
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.3);
+  transition: background-color var(--duration-fast), height var(--duration-fast);
+}
+
+.journey__progress button:hover span {
+  height: 6px;
+  background: rgb(255 255 255 / 0.6);
+}
+
+.journey__progress button.is-active span {
+  background: var(--color-accent);
+}
+
+.journey__progress button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -6px;
+  border-radius: 6px;
+}
+
+.journey__hint {
+  position: absolute;
+  right: var(--space-m);
+  bottom: var(--space-m);
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+}
+
+/* JS 활성: 장면마다 이미지가 콘텐츠 폭에 맞춘 큰 카드로 보이고, 문구는 그라디언트 위에 놓임 */
+.journey.is-animated .journey__item {
+  inset: var(--space-s) max(var(--space-m), calc((100% - var(--content-width)) / 2)) 64px;
+  padding: 0;
+  transform-origin: 50% 45%;
+}
+
+.journey.is-animated .portal {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.journey.is-animated .portal__media {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+}
+
+.journey.is-animated .portal__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 문구 쪽 절반에만 반투명 그라디언트 */
+.journey.is-animated .portal__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, transparent 45%, rgb(24 17 22 / 0.35) 100%),
+    linear-gradient(90deg, transparent 34%, rgb(24 17 22 / 0.5) 55%, rgb(24 17 22 / 0.86) 100%);
+  pointer-events: none;
+}
+
+.journey.is-animated .portal__num {
+  z-index: 2;
+  left: 5%;
+  bottom: 6%;
+  font-size: clamp(5rem, 11vw, 9.5rem);
+}
+
+/* 같은 시기의 두 번째 장면: 번호 위에 크게 */
+/* 같은 시기의 두 번째 장면: 흰 테두리·기울기 없이, 둥근 모서리와 그림자로 장면 위에 자연스럽게 띄움 */
+.journey.is-animated .portal__inset {
+  z-index: 2;
+  right: auto;
+  left: 5%;
+  bottom: calc(6% + clamp(5rem, 11vw, 9.5rem) + var(--space-xs));
+  width: min(24%, 320px);
+  border: 0;
+  border-radius: var(--radius-m);
+  outline: 1px solid rgb(255 255 255 / 0.22);
+  outline-offset: -1px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.3);
+  transform: none;
+}
+
+/* 문구: 오른쪽 아래, 장면 번호와 바닥선을 맞춤 */
+.journey.is-animated .portal > div:not(.portal__media) {
+  position: absolute;
+  z-index: 3;
+  right: 4%;
+  bottom: 7%;
+  width: min(540px, 42%);
+  opacity: var(--text, 1);
+}
+
+.journey.is-animated .portal__period {
+  font-size: 1rem;
+}
+
+.journey.is-animated .portal__title {
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  line-height: 1.2;
+}
+
+.journey.is-animated .portal__desc {
+  font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
+  line-height: 1.7;
+  color: var(--cream-50);
+}
+
+.journey.is-animated .portal__tags li {
+  padding: 6px 14px;
+  font-size: 0.9375rem;
+  border-color: rgb(255 255 255 / 0.3);
+  color: var(--cream-50);
+  background: rgb(24 17 22 / 0.35);
+}
+
+@media (max-width: 899px) {
+  .journey.is-animated .journey__item {
+    inset: var(--space-xs) var(--space-s) 56px;
+  }
+
+  .journey.is-animated .portal__media {
+    border-radius: var(--radius-m);
+  }
+
+  .journey.is-animated .portal__media::after {
+    background: linear-gradient(
+      180deg,
+      transparent 28%,
+      rgb(24 17 22 / 0.6) 50%,
+      rgb(24 17 22 / 0.92) 72%
+    );
+  }
+
+  .journey.is-animated .portal > div:not(.portal__media) {
+    bottom: var(--space-m);
+    left: var(--space-m);
+    right: var(--space-m);
+    width: auto;
+    transform: none;
+  }
+
+  .journey.is-animated .portal__title {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+  }
+
+  .journey.is-animated .portal__desc {
+    font-size: 1rem;
+  }
+
+  .journey.is-animated .portal__num {
+    left: var(--space-m);
+    top: var(--space-s);
+    bottom: auto;
+    font-size: 3.5rem;
+  }
+
+  .journey.is-animated .portal__inset {
+    left: auto;
+    right: var(--space-s);
+    top: var(--space-s);
+    bottom: auto;
+    width: 38%;
+    border-radius: var(--radius-s);
+  }
+}
+
+/* =========================================================
+   인트로: 세로 화면(모바일·세로 태블릿)
+   16:9 이미지를 세로 화면에 채우면 가로의 약 25~40%만 보이므로,
+   가운데가 아니라 인물 위치를 기준으로 자르고 문구는 아래쪽에 둡니다.
+   ========================================================= */
+@media (orientation: portrait) {
+  .scene__img,
+  .scene__video {
+    object-position: var(--pos, 50% 50%);
+  }
+
+  /* 1. 책상: 인물(이미지 왼쪽 약 26%)을 중심으로 자르고 얼굴 쪽으로 가볍게 확대 */
+  .scene--desk {
+    --pos: 27% 50%;
+    --focus: 50% 32%;
+  }
+
+  .stage[data-state="desk"].is-zooming .scene--desk .scene__img {
+    transform: scale(1.3);
+  }
+
+  /* 2. 인사: 얼굴과 흔드는 손이 함께 보이도록 */
+  .scene--hello .scene__img {
+    object-position: 37% 70%;
+  }
+
+  .scene--hello::after {
+    background: linear-gradient(
+      180deg,
+      transparent 32%,
+      rgb(24 17 22 / 0.55) 54%,
+      rgb(24 17 22 / 0.92) 76%
+    );
+  }
+
+  .hello-copy {
+    top: auto;
+    right: var(--space-m);
+    left: var(--space-m);
+    bottom: var(--space-l);
+    width: auto;
+    max-width: 560px;
+    transform: none;
+  }
+
+  /* 3. 걷기: 인물 → 폴더 쪽으로 카메라가 옆으로 따라간 뒤 폴더 안으로 확대 */
+  .scene--walk {
+    --pos: 32% 50%;
+    --focus: 50% 55%;
+  }
+
+  .stage[data-state="walk"] .scene--walk .scene__img {
+    animation-name: walk-pan-portrait;
+    animation-duration: 2.6s;
+  }
+
+  /* 영상: 세로 화면에서는 걷는 인물을 따라 화면이 옆으로 이동 */
+  .scene--walk.has-video .scene__video {
+    object-position: 14% 50%;
+    transform-origin: 60% 58%;
+    animation: walk-video-follow 5s cubic-bezier(0.45, 0, 0.3, 1) forwards;
+  }
+
+  @keyframes walk-video-follow {
+    0%, 22% {
+      object-position: 14% 50%;
+    }
+    100% {
+      object-position: 47% 50%;
+    }
+  }
+
+  @keyframes walk-pan-portrait {
+    0% {
+      object-position: 30% 50%;
+      transform: scale(1.02);
+    }
+    60% {
+      object-position: 74% 50%;
+      transform: scale(1.06);
+    }
+    100% {
+      object-position: 76% 56%;
+      transform: scale(1.6);
+    }
+  }
+}
+
+/* 자격증, 크리에이티브 */
+.cert-grid,
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-m);
+  margin: var(--space-l) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert,
+.resource {
+  padding: var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+}
+
+.cert strong {
+  display: block;
+  font-size: var(--font-lead);
+}
+
+.cert p {
+  margin-top: 4px;
+  font-size: var(--font-small);
+}
+
+.resource h3 {
+  font-size: var(--font-lead);
+}
+
+.resource p {
+  margin-top: 4px;
+  font-size: var(--font-small);
+}
+
+.resource .btn {
+  margin-top: var(--space-s);
+}
+
+/* 수수노트·인스타그램 대표 이미지: 플레이리스트 영상과 같은 16:9 비율로 맞춤 */
+.resource__thumb {
+  display: block;
+  margin-top: var(--space-s);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  background: var(--color-bg-deep);
+}
+
+.resource__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.resource__thumb:hover img {
+  transform: scale(1.04);
+}
+
+.video {
+  margin-top: var(--space-s);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  background: var(--color-bg-deep);
+}
+
+.video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Contact 페이지 ---------- */
+.contact-stage {
+  padding-block: var(--space-l) var(--space-xl);
+}
+
+/* ---------- 푸터 ---------- */
+.site-footer {
+  padding-block: var(--space-l) calc(var(--space-l) + 64px);
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+  background: var(--color-bg-deep);
+  font-size: var(--font-small);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.site-footer p {
+  font-size: var(--font-small);
+}
+
+.text-btn {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  color: var(--color-text);
+}
+
+/* ---------- 스크롤 등장 (.reveal) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s var(--ease-out);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================================================
+   반응형
+   ========================================================= */
+@media (max-width: 767px) {
+  :root {
+    --space-l: 32px;
+    --space-xl: 64px;
+  }
+
+  .site-header__inner {
+    min-height: 64px;
+  }
+
+  .nav a {
+    padding: 0 8px;
+  }
+
+  .nav .nav__connect {
+    display: none;
+  }
+
+  /* 인사 장면: 이미지는 전체 배경, 문구는 아래쪽 */
+  .scene--hello .scene__img {
+    object-position: 22% 70%;
+  }
+
+  .scene--hello::after {
+    background: linear-gradient(
+      180deg,
+      transparent 30%,
+      rgb(24 17 22 / 0.55) 52%,
+      rgb(24 17 22 / 0.92) 75%
+    );
+  }
+
+  .hello-copy {
+    top: auto;
+    right: var(--space-m);
+    left: var(--space-m);
+    bottom: var(--space-l);
+    width: auto;
+    transform: none;
+  }
+
+  .hello-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .stage-skip {
+    top: var(--space-s);
+    bottom: auto;
+    right: var(--space-s);
+  }
+
+  .scene--desk {
+    --focus: 25% 40%;
+  }
+
+  .scene--walk {
+    --focus: 72% 62%;
+  }
+
+  .folders {
+    gap: var(--space-l) var(--space-s);
+  }
+
+  /* 여정: 세로 배치 */
+  .portal {
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
+  }
+
+  .portal__art {
+    aspect-ratio: 4 / 3;
+    max-height: 38dvh;
+    width: 100%;
+  }
+
+  .journey.is-animated .journey__hint {
+    display: none;
+  }
+
+  .journey.is-animated .journey__item {
+    transform-origin: 50% 30%;
+  }
+
+  .portal__inset {
+    right: -2%;
+    bottom: -10%;
+    width: 40%;
+    border-width: 4px;
+  }
+
+  .connect-fab {
+    right: var(--space-s);
+    bottom: var(--space-s);
+  }
+}
+
+/* =========================================================
+   움직임 줄이기: 연출 없이 바로 결과 화면
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .wallet {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+}

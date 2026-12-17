@@ -1,0 +1,65 @@
+/* =========================================================
+   디자인 토큰 (Figma Variables와 같은 이름으로 관리)
+   - 1단계: 원시값(Primitive)  2단계: 역할(Semantic)
+   ========================================================= */
+:root {
+  /* 1. 원시값 */
+  --plum-950: #1f181c;
+  --plum-900: #2a2126;
+  --plum-800: #3a2e34;
+  --plum-700: #4d3e45;
+  --cream-50: #f7f1ee;
+  --cream-200: #d9ccc9;
+  --lavender-300: #c9b8f5;
+  --lavender-400: #b8a4f2;
+  --lavender-500: #9d86e6;
+
+  /* 폴더 색 (프로젝트별 구분) */
+  --folder-lavender: #c9b6e8;
+  --folder-blue: #b9c6ea;
+  --folder-pink: #ebc1d1;
+  --folder-beige: #e6d2b3;
+  --folder-sage: #bdd2b5;
+  --folder-peach: #efc7b5;
+  --folder-ink: #3b3340;
+
+  /* 2. 역할 */
+  --color-bg: var(--plum-900);
+  --color-bg-deep: var(--plum-950);
+  --color-surface: var(--plum-800);
+  --color-border: var(--plum-700);
+  --color-text: var(--cream-50);
+  --color-text-muted: var(--cream-200);   /* plum-900 위 대비 약 10:1 */
+  --color-accent: var(--lavender-400);
+  --color-accent-hover: var(--lavender-300);
+  --color-on-accent: #1d1626;
+
+  /* 간격 */
+  --space-xs: 8px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 48px;
+  --space-xl: 96px;
+
+  /* 글자 */
+  --font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-small: 0.875rem;
+  --font-body: 1rem;
+  --font-lead: 1.125rem;
+  --font-title: clamp(1.75rem, 4vw, 2.75rem);
+  --font-display: clamp(2.5rem, 7vw, 5.5rem);
+
+  /* 모양 */
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 28px;
+  --shadow-float: 0 24px 48px rgb(0 0 0 / 0.35);
+
+  /* 모션 (핸드오프용 값) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.25s;
+  --duration-base: 0.5s;
+  --duration-scene: 1.2s;
+
+  --content-width: 1200px;
+}
