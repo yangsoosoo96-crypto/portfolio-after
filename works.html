@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works | SOOSOO</title>
+  <meta name="description" content="양수수가 진행한 프로덕트 디자인 프로젝트 아카이브입니다.">
+  <meta property="og:title" content="Works | SOOSOO">
+  <meta property="og:description" content="양수수가 진행한 프로덕트 디자인 프로젝트 아카이브입니다.">
+  <meta property="og:image" content="images/scenes/hello.webp">
+  <meta name="theme-color" content="#2a2126">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="SOOSOO 홈">SOOSOO<span>.</span></a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="works.html" aria-current="page">Works</a>
+        <a href="about.html">About</a>
+        <a class="nav__connect" href="contact.html" data-open-card>Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section section--archive">
+      <div class="container">
+        <span class="eyebrow">Project Archive</span>
+        <h1 class="section-title">모든 작업 폴더</h1>
+        <p class="section-lead">프로젝트가 쌓일수록 폴더가 한 칸씩 늘어납니다. 폴더를 선택하면 발표 자료를 볼 수 있습니다.</p>
+        <ul class="archive" data-folders data-staged data-ghosts="4" aria-label="프로젝트 폴더 아카이브"></ul>
+        <noscript><p>프로젝트 목록을 보려면 JavaScript를 켜 주세요.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; 2026 SOOSOO. Curiosity · Creativity · Growth</p>
+      <div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="btn btn--primary connect-fab" type="button" data-open-card>
+    <span aria-hidden="true">✦</span> Connect
+  </button>
+
+  <dialog class="card-dialog" id="card-dialog" aria-labelledby="card-title">
+    <div class="card-scene" data-copy-scope>
+      <button class="icon-btn card-dialog__close" type="button" data-close aria-label="명함 닫기">&times;</button>
+      <div class="card-stage">
+          <span class="wallet wallet--back" aria-hidden="true"></span>
+          <article class="bizcard" aria-labelledby="card-title">
+            <div class="bizcard__info">
+              <p class="bizcard__en" lang="en">YANG SOOSOO</p>
+              <span class="bizcard__rule" aria-hidden="true"></span>
+              <h2 class="bizcard__name" id="card-title">양수수</h2>
+              <p class="bizcard__role">Product Designer</p>
+              <ul class="bizcard__list">
+                <li><a href="mailto:yangsoosoo96@gmail.com">yangsoosoo96@gmail.com</a></li>
+                <li class="bizcard__links">
+                  <a href="https://blog.naver.com/soosooisfree_" target="_blank" rel="noopener noreferrer">Blog <span aria-hidden="true">&#8599;</span></a>
+                  <a href="https://www.instagram.com/soosooisfree/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">&#8599;</span></a>
+                </li>
+              </ul>
+            </div>
+            <img class="bizcard__photo" src="images/card-photo.webp" alt="양수수 프로필 사진" width="444" height="600" loading="lazy">
+          </article>
+          <span class="wallet wallet--front" aria-hidden="true"><span class="wallet__flap"></span></span>
+        </div>
+      <div class="card-actions">
+          <a class="btn btn--primary" href="mailto:yangsoosoo96@gmail.com">메일 보내기</a>
+          <button class="btn btn--secondary" type="button" data-copy="yangsoosoo96@gmail.com">이메일 복사</button>
+        </div>
+        <p class="copy-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__bar">
+      <h2 class="viewer__title" id="viewer-title">PROJECT</h2>
+      <button class="icon-btn" type="button" data-close aria-label="자료 닫기">&times;</button>
+    </div>
+    <figure class="viewer__stage">
+      <img class="viewer__img" src="" alt="" width="1400" height="788">
+    </figure>
+    <div class="viewer__controls">
+      <button class="icon-btn" type="button" data-prev aria-label="이전 페이지">&#8249;</button>
+      <p class="viewer__caption" aria-live="polite"></p>
+      <button class="icon-btn" type="button" data-next aria-label="다음 페이지">&#8250;</button>
+      <button class="icon-btn" type="button" data-full aria-label="전체 화면으로 보기">&#x26F6;</button>
+    </div>
+    <p class="viewer__desc"></p>
+  </dialog>
+  <script src="js/projects.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

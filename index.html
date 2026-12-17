@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOOSOO | Product Designer</title>
+  <meta name="description" content="사람을 이해하고 경험을 디자인하는 프로덕트 디자이너 양수수의 포트폴리오입니다.">
+  <meta property="og:title" content="SOOSOO | Product Designer">
+  <meta property="og:description" content="사람을 이해하고 경험을 디자인하는 프로덕트 디자이너 양수수의 포트폴리오입니다.">
+  <meta property="og:image" content="images/scenes/hello.webp">
+  <meta name="theme-color" content="#2a2126">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 인트로 스테이지: 책상 → 인사 → 폴더로 이동 -->
+  <section class="stage" id="stage" data-state="desk" aria-label="인트로">
+    <div class="scene scene--desk" aria-hidden="true">
+      <img class="scene__img" src="images/scenes/desk.webp" alt="" width="1672" height="941" fetchpriority="high">
+    </div>
+
+    <div class="scene scene--hello">
+      <img class="scene__img" src="images/scenes/hello-bg.webp" alt="책상에 앉아 손을 흔들며 인사하는 수수" width="1672" height="1111">
+      <div class="hello-copy">
+        <h2 class="hello-title">Hi, I&rsquo;m SOOSOO.</h2>
+        <p class="hello-role">Product Designer</p>
+        <p class="hello-desc">누군가의 하루를 오래 들여다보고,<br>그 하루가 조금 더 편안해지는 경험을 그립니다.</p>
+        <div class="hello-actions">
+          <button class="btn btn--primary" type="button" data-walk>포트폴리오 보기 <span aria-hidden="true">&rarr;</span></button>
+          <a class="btn btn--secondary" href="about.html">자기소개 보기</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene scene--walk" aria-hidden="true">
+      <img class="scene__img" src="images/scenes/walk.webp" alt="" width="1672" height="941" loading="lazy">
+      <!-- 영상(walk.mp4)이 있으면 영상으로, 없으면 위 이미지에 카메라 이동 효과로 재생 -->
+      <video class="scene__video" muted playsinline preload="none" poster="images/scenes/walk-start.webp" data-walk-video>
+        <source src="images/scenes/walk.mp4" type="video/mp4">
+        <source src="images/scenes/walk.webm" type="video/webm">
+      </video>
+    </div>
+
+    <button class="stage-skip" type="button" data-skip>인트로 건너뛰기</button>
+  </section>
+
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header" data-behind-stage>
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="SOOSOO 홈">SOOSOO<span>.</span></a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="works.html">Works</a>
+        <a href="about.html">About</a>
+        <a class="nav__connect" href="contact.html" data-open-card>Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" data-behind-stage>
+    <h1 class="visually-hidden">프로덕트 디자이너 양수수 포트폴리오</h1>
+    <section class="shelf-section" id="works" aria-labelledby="shelf-title">
+      <div class="container">
+        <div class="shelf-head">
+          <span class="eyebrow">Selected Works</span>
+          <h2 class="section-title" id="shelf-title" tabindex="-1">작업 폴더를 열어 보세요</h2>
+          <p class="section-lead">폴더에 커서를 올리면 안의 자료가 보이고, 클릭하면 발표 자료를 크게 볼 수 있습니다.</p>
+        </div>
+        <ul class="folders" data-folders data-staged data-wait-intro aria-label="프로젝트 폴더"></ul>
+        <noscript><p>프로젝트 목록을 보려면 JavaScript를 켜 주세요.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-behind-stage>
+    <div class="container site-footer__inner">
+      <p>&copy; 2026 SOOSOO. Curiosity · Creativity · Growth</p>
+      <div>
+        <button class="text-btn" type="button" data-replay>인트로 다시 보기</button>
+      </div>
+    </div>
+  </footer>
+
+  <button class="btn btn--primary connect-fab" type="button" data-open-card data-behind-stage>
+    <span aria-hidden="true">✦</span> Connect
+  </button>
+
+  <dialog class="card-dialog" id="card-dialog" aria-labelledby="card-title">
+    <div class="card-scene" data-copy-scope>
+      <button class="icon-btn card-dialog__close" type="button" data-close aria-label="명함 닫기">&times;</button>
+      <div class="card-stage">
+          <span class="wallet wallet--back" aria-hidden="true"></span>
+          <article class="bizcard" aria-labelledby="card-title">
+            <div class="bizcard__info">
+              <p class="bizcard__en" lang="en">YANG SOOSOO</p>
+              <span class="bizcard__rule" aria-hidden="true"></span>
+              <h2 class="bizcard__name" id="card-title">양수수</h2>
+              <p class="bizcard__role">Product Designer</p>
+              <ul class="bizcard__list">
+                <li><a href="mailto:yangsoosoo96@gmail.com">yangsoosoo96@gmail.com</a></li>
+                <li class="bizcard__links">
+                  <a href="https://blog.naver.com/soosooisfree_" target="_blank" rel="noopener noreferrer">Blog <span aria-hidden="true">&#8599;</span></a>
+                  <a href="https://www.instagram.com/soosooisfree/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">&#8599;</span></a>
+                </li>
+              </ul>
+            </div>
+            <img class="bizcard__photo" src="images/card-photo.webp" alt="양수수 프로필 사진" width="444" height="600" loading="lazy">
+          </article>
+          <span class="wallet wallet--front" aria-hidden="true"><span class="wallet__flap"></span></span>
+        </div>
+      <div class="card-actions">
+          <a class="btn btn--primary" href="mailto:yangsoosoo96@gmail.com">메일 보내기</a>
+          <button class="btn btn--secondary" type="button" data-copy="yangsoosoo96@gmail.com">이메일 복사</button>
+        </div>
+        <p class="copy-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__bar">
+      <h2 class="viewer__title" id="viewer-title">PROJECT</h2>
+      <button class="icon-btn" type="button" data-close aria-label="자료 닫기">&times;</button>
+    </div>
+    <figure class="viewer__stage">
+      <img class="viewer__img" src="" alt="" width="1400" height="788">
+    </figure>
+    <div class="viewer__controls">
+      <button class="icon-btn" type="button" data-prev aria-label="이전 페이지">&#8249;</button>
+      <p class="viewer__caption" aria-live="polite"></p>
+      <button class="icon-btn" type="button" data-next aria-label="다음 페이지">&#8250;</button>
+      <button class="icon-btn" type="button" data-full aria-label="전체 화면으로 보기">&#x26F6;</button>
+    </div>
+    <p class="viewer__desc"></p>
+  </dialog>
+  <script src="js/projects.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/intro.js" defer></script>
+</body>
+</html>
