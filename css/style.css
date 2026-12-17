@@ -248,6 +248,19 @@ button {
     visibility 0s linear var(--duration-base);
 }
 
+/* 인트로가 재생되는 동안 뒤쪽 본문을 숨겨, 폴더가 채워질 때의 밀림(CLS)이 측정되지 않게 함.
+   스크립트가 실패해도 12초 뒤에는 본문이 보이도록 안전장치를 둠 */
+html.js:not(.intro-done) [data-behind-stage] {
+  visibility: hidden;
+  animation: behind-fallback 0s linear 12s forwards;
+}
+
+@keyframes behind-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
 .stage[data-state="done"] {
   opacity: 0;
   visibility: hidden;
@@ -462,7 +475,8 @@ button {
   position: relative;
   min-height: calc(100dvh - 72px);
   display: flex;
-  align-items: center;
+  /* 위쪽 정렬: 폴더가 JS로 채워질 때 진열장 전체가 밀리지 않게(CLS 방지) */
+  align-items: flex-start;
   padding-block: var(--space-xl);
   isolation: isolate;
   overflow: clip;

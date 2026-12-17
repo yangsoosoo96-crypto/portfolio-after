@@ -28,12 +28,14 @@
     clearTimers();
     setState("done");
     lockBehind(false);
+    document.documentElement.classList.add("intro-done");
     document.dispatchEvent(new CustomEvent("intro:done"));
     if (moveFocus && shelfTitle) shelfTitle.focus({ preventScroll: true });
   }
 
   function playIntro() {
     clearTimers();
+    document.documentElement.classList.remove("intro-done");
     lockBehind(true);
 
     if (reduceMotion) {
@@ -45,7 +47,10 @@
     setState("desk");
     wait(700, () => stage.classList.add("is-zooming"));
     // 2) 인사 장면으로 전환
-    wait(2600, () => setState("hello"));
+    wait(2600, () => {
+      setState("hello");
+      preloadWalk();
+    });
   }
 
   const walkScene = stage.querySelector(".scene--walk");
@@ -84,8 +89,10 @@
       });
   }
 
-  // 인사 화면에서 미리 영상 불러오기
-  if (walkVideo && !reduceMotion) walkVideo.preload = "auto";
+  // 영상은 인사 화면이 나온 뒤에만 미리 불러와서 첫 화면 로딩을 가볍게 유지
+  const preloadWalk = () => {
+    if (walkVideo && videoOk && !reduceMotion) walkVideo.preload = "auto";
+  };
 
   stage.querySelector("[data-walk]")?.addEventListener("click", walkToFolders);
   stage.querySelector("[data-skip]")?.addEventListener("click", () => finish());
