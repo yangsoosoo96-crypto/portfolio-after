@@ -1524,21 +1524,31 @@ dialog::backdrop {
 }
 
 @media (max-width: 899px) {
-  /* 모바일·세로 태블릿: 이미지는 카드 위쪽에 원래 비율(16:10)로 보여 주고,
-     문구는 아래 어두운 영역에 둡니다. 화면이 좁아도 장면이 잘리지 않게 합니다. */
+  /* 모바일·세로 태블릿: 카드 높이를 내용(이미지 + 문구)에 맞추고 화면 가운데에 둡니다.
+     이미지는 원래 비율(16:10)로 위에, 문구는 아래 어두운 영역에 둡니다. */
   .journey.is-animated .journey__item {
     inset: var(--space-xs) var(--space-s) 56px;
+    display: flex;
+    align-items: center;
+  }
+
+  .journey.is-animated .portal {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    background: var(--color-bg-deep);
+    box-shadow: var(--shadow-float);
   }
 
   .journey.is-animated .portal__media {
-    border-radius: var(--radius-m);
-    background: var(--color-bg-deep);
-  }
-
-  .journey.is-animated .portal__art {
-    inset: 0 0 auto;
-    height: auto;
+    position: relative;
+    inset: auto;
     aspect-ratio: 16 / 10;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .journey.is-animated .portal__art img {
@@ -1547,18 +1557,13 @@ dialog::backdrop {
 
   /* 이미지 아래쪽을 카드 배경색으로 자연스럽게 이어 줌 */
   .journey.is-animated .portal__media::after {
-    inset: 0 0 auto;
-    height: auto;
-    aspect-ratio: 16 / 10;
     background: linear-gradient(180deg, transparent 60%, var(--color-bg-deep) 100%);
   }
 
   .journey.is-animated .portal > div:not(.portal__media) {
-    top: calc((100vw - 2 * var(--space-s)) * 0.625 + var(--space-m));
-    bottom: auto;
-    left: var(--space-m);
-    right: var(--space-m);
+    position: static;
     width: auto;
+    padding: var(--space-s) var(--space-m) var(--space-m);
     transform: none;
   }
 
@@ -1577,19 +1582,14 @@ dialog::backdrop {
     font-size: 3rem;
   }
 
-  /* 부가 이미지: 메인 이미지 오른쪽 아래 안쪽에 배치 */
+  /* 부가 이미지: 메인 이미지 안쪽 오른쪽 아래 */
   .journey.is-animated .portal__inset {
     left: auto;
     right: var(--space-s);
-    /* 메인 이미지(높이 = 폭 × 0.625) 안쪽 오른쪽 아래에 들어가도록 위치 계산 */
-    top: calc((100vw - 2 * var(--space-s)) * 0.4 - var(--space-s));
-    bottom: auto;
+    top: auto;
+    bottom: var(--space-s);
     width: 36%;
     border-radius: var(--radius-s);
-  }
-
-  .journey.is-animated .portal__inset ~ * {
-    z-index: 3;
   }
 }
 
